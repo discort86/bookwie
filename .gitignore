@@ -1,0 +1,4 @@
+# Prywatne listy książek i kopie zapasowe nie trafiają do publicznego repozytorium.
+*.csv
+*.json
+kopie/
