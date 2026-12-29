@@ -1,2 +1,22 @@
-# bookwie
-List of books read
+# BookWie
+
+Aplikacja webowa na telefon i komputer do prowadzenia listy przeczytanych książek.
+
+Adres: https://discort86.github.io/bookwie/
+
+## Co potrafi
+
+- dodawanie książek przez skanowanie kodu ISBN, wpisanie numeru albo ręcznie,
+- data przeczytania, ocena 1–10, notatka i okładka (także własne zdjęcie),
+- filtrowanie po roku i miesiącu,
+- kopia zapasowa (JSON) oraz eksport i import CSV.
+
+## Gdzie są dane
+
+Lista jest zapisywana tylko w przeglądarce, w której działa aplikacja. Nie ma jej w tym repozytorium i nie przenosi się sama między urządzeniami. Do przenoszenia służą przyciski „Zapisz kopię” i „Wczytaj kopię lub CSV”.
+
+Przy wyszukiwaniu numer ISBN jest wysyłany do Google Books i Open Library.
+
+## Biblioteki
+
+Skaner korzysta z [html5-qrcode](https://github.com/mebjas/html5-qrcode) (licencja Apache 2.0), wbudowanego w `index.html`.
