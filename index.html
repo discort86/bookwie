@@ -7,15 +7,21 @@
 <meta name="apple-mobile-web-app-title" content="BookWie">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-<title>Przeczytane</title>
+<title>BookWie</title>
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--ink:#222;--mut:#6b665e;--acc:#2f5d50}
-@media(prefers-color-scheme:dark){:root{--bg:#161614;--card:#242421;--ink:#eee;--mut:#a5a098;--acc:#6fb39f}}
+:root{--bg:#fbf7ee;--card:#fff;--ink:#2c2a33;--mut:#6d6776;--line:#d9d0bd;--acc:#2c2a33;--on:#fff;--ico:#f0a63c;--star:#b5402d;--shelf:#2c2a33}
+@media(prefers-color-scheme:dark){:root{--bg:#17161b;--card:#26242d;--ink:#f3ead7;--mut:#aaa3b5;--line:#403d4a;--acc:#f0a63c;--on:#2b1a02;--ico:#2b1a02;--star:#f0a63c;--shelf:#8d8798}.dk{stroke:#6d6776}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
-h1{margin:0 0 12px;font-size:28px}
-button,input,select,textarea{font:inherit;font-size:16px;border-radius:10px;border:1px solid #8886;padding:10px;background:var(--card);color:var(--ink);max-width:100%}
-button.p{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 76px)}
+h1{margin:0 0 12px}h1 svg{display:block;width:100%;max-width:440px}.sh{fill:var(--shelf)}
+#stats{margin:0 0 14px;font-size:15px;line-height:1.4}#stats b{color:var(--star)}#stats small{display:block;margin-top:3px;font-size:13px;color:var(--mut)}
+button,input,select,textarea{font:inherit;font-size:16px;border-radius:22px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--ink);max-width:100%}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+#scan{display:flex;align-items:center;justify-content:center;gap:8px;flex:1.25;padding:10px 8px}#scan svg{width:20px;flex:none;color:var(--ico)}#manual{padding:10px 6px}
+#year,#month{-webkit-appearance:none;appearance:none;padding-right:24px;text-overflow:ellipsis;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23878190' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 5 4.5 1.6 7.8 5M1.2 9l3.3 3.4L7.8 9'/%3E%3C/svg%3E") no-repeat right 12px center}#month{flex:1.4;padding-left:12px}
+dialog input,dialog select,dialog textarea{border-radius:12px}
+#nav{position:fixed;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;gap:10px;z-index:5}
+#nav button{width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acc);border-color:var(--bg);color:var(--on);box-shadow:0 2px 10px #0005}#nav svg{width:22px}#nav [hidden]{display:none}
 .row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
 @media(max-width:700px){#grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.book{font-size:11px}}
@@ -23,7 +29,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weig
 .book{cursor:pointer;font-size:12px}
 .cov{aspect-ratio:2/3;background:var(--card);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:0;box-shadow:0 1px 4px #0003}
 .cov img{width:100%;height:100%;object-fit:cover}.cov span{padding:6px}
-.mut{color:var(--mut);font-size:13px}
+.mut{color:var(--mut);font-size:13px}.star{color:var(--star);font-weight:600}.book .mut{font-size:inherit}
 dialog{width:min(94vw,420px);border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:16px}
 dialog::backdrop{background:#000a}
 label{display:block;margin:8px 0 3px;font-size:13px;color:var(--mut)}
@@ -34,17 +40,26 @@ button.x{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:600}
 </style>
 </head>
 <body>
-<h1>Przeczytane</h1>
-<div class="row"><button class="p" id="scan">Skanuj ISBN</button></div>
+<h1><svg viewBox="0 5 361 137" role="img" aria-label="BookWie">
+<g><rect x="0.5" y="12.5" width="55" height="121" rx="4" fill="#e8604c"/><path fill="#fbd9cf" d="M0 23h56v4h-56zM0 30h56v1.6h-56zM0 122h56v4h-56z"/><path fill="#fff6ea" d="M11.1 100.5H13.4V79.8H11.1V72.2H32.2Q38 72.2 41.2 74.6Q44.4 76.9 44.4 81.3Q44.4 84 43.1 85.9Q41.8 87.7 40.1 88.7Q38.4 89.6 36.8 89.9V90.4Q40 90.7 42.7 92.5Q45.3 94.2 45.3 98.7Q45.3 103.5 41.6 105.8Q38 108 32.2 108H11.1ZM28.8 87.3Q30.1 87.3 30.8 86.6Q31.4 85.9 31.4 84.4V82.7Q31.4 81.2 30.8 80.5Q30.1 79.8 28.8 79.8H26.3V87.3ZM29.1 100.5Q30.4 100.5 31.1 99.7Q31.7 99 31.7 97.5V95.5Q31.7 94 31.1 93.3Q30.4 92.5 29.1 92.5H26.3V100.5Z"/></g>
+<g><rect x="57.5" y="38.5" width="45" height="95" rx="4" fill="#2c2a33" class="dk"/><path fill="#8d8798" d="M57 49h46v4h-46zM57 56h46v1.6h-46zM57 122h46v4h-46z"/><path fill="#f3ead7" d="M66.1 95.2Q66.1 88.6 69.8 85.2Q73.5 81.8 80 81.8Q86.6 81.8 90.3 85.3Q93.9 88.7 93.9 95.2Q93.9 101.8 90.2 105.2Q86.5 108.6 80 108.6Q73.5 108.6 69.8 105.2Q66.1 101.8 66.1 95.2ZM82.7 97.5V92.9Q82.7 91.4 82 90.7Q81.3 90 80 90Q78.7 90 78 90.7Q77.3 91.4 77.3 92.9V97.5Q77.3 99 78 99.7Q78.7 100.5 80 100.5Q81.3 100.5 82 99.7Q82.7 99 82.7 97.5Z"/></g>
+<g><rect x="104.5" y="26.5" width="45" height="107" rx="4" fill="#4fa58d"/><path fill="#f3ead7" d="M104 37h46v4h-46zM104 44h46v1.6h-46zM104 122h46v4h-46z"/><path fill="#fff" d="M113.1 95.2Q113.1 88.6 116.8 85.2Q120.5 81.8 127 81.8Q133.6 81.8 137.3 85.3Q140.9 88.7 140.9 95.2Q140.9 101.8 137.2 105.2Q133.5 108.6 127 108.6Q120.5 108.6 116.8 105.2Q113.1 101.8 113.1 95.2ZM129.7 97.5V92.9Q129.7 91.4 129 90.7Q128.3 90 127 90Q125.7 90 125 90.7Q124.3 91.4 124.3 92.9V97.5Q124.3 99 125 99.7Q125.7 100.5 127 100.5Q128.3 100.5 129 99.7Q129.7 99 129.7 97.5Z"/></g>
+<g><rect x="151.5" y="6.5" width="49" height="127" rx="4" fill="#f0a63c"/><path fill="#7a4a08" d="M151 17h50v4h-50zM151 24h50v1.6h-50zM151 122h50v4h-50z"/><path fill="#4a2c04" d="M189 100.5H191V108H179.7L174.9 99.2H173.8V108H161.2V100.5H163.3V79.8H161.2V72.2H173.8V90.9H174.9L180.6 82.4H190.4V90H188.5L184.6 94.3Z"/></g>
+<g><rect x="202.5" y="32.5" width="60" height="101" rx="4" fill="#2f5d50"/><path fill="#4fa58d" d="M202 43h61v4h-61zM202 50h61v1.6h-61zM202 122h61v4h-61z"/><path fill="#f3ead7" d="M243.9 75.3H257.3V82.2H255.7L249.4 108H236.8L233 89.9H232.6L228.6 108H216L209.3 82.2H207.7V75.3H223.2V82.2H221.6L223.2 92.9H223.7L227.6 75.3H239.7L243.4 92.9H243.9L245.5 82.2H243.9Z"/></g>
+<g><rect x="264.5" y="16.5" width="33" height="117" rx="4" fill="#f3ead7" stroke="#cbbd9f"/><path fill="#2f5d50" d="M264 27h34v4h-34zM264 34h34v1.6h-34zM264 122h34v4h-34z"/><path fill="#2f5d50" d="M276.1 79.9V72.2H285.5V79.9ZM273.9 108V100.5H275.9V90H273.9V82.4H286.5V100.5H288.5V108Z"/></g>
+<g transform="rotate(-9 315 134)"><rect x="315.5" y="36.5" width="45" height="97" rx="4" fill="#e8604c"/><path fill="#fbd9cf" d="M315 47h46v4h-46zM315 54h46v1.6h-46zM315 122h46v4h-46z"/><path fill="#fff6ea" d="M325 95.2Q325 88.6 328.7 85.2Q332.3 81.8 338.9 81.8Q345.4 81.8 348.2 85.2Q351.1 88.5 351.1 93.6V96.9H336.2V97.1Q336.2 98.8 337.2 99.7Q338.2 100.5 340.6 100.5Q343.4 100.5 345.9 100Q348.4 99.6 350.3 99V106.3Q348.7 107.2 345.6 107.9Q342.5 108.6 338.9 108.6Q332.3 108.6 328.7 105.2Q325 101.8 325 95.2ZM341.5 91.8V91.3Q341.5 89.7 340.9 89Q340.2 88.3 338.9 88.3Q337.5 88.3 336.9 89Q336.2 89.7 336.2 91.3V91.8Z"/></g>
+<rect class="sh" y="134" width="361" height="7" rx="3.5"/></svg></h1>
+<p id="stats"></p>
+<div class="row"><button class="p" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v3M21 16v3a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8"/></svg><span id="scant">Skanuj ISBN</span></button><button id="manual">Dodaj bez ISBN</button></div>
 <div id="reader"></div>
 <div class="row"><input id="isbn" inputmode="numeric" placeholder="lub wpisz ISBN"><button id="find" style="flex:0 0 auto">Szukaj</button></div>
-<div class="row"><button id="manual">Dodaj bez ISBN</button></div>
 <div id="msg" class="mut" role="status"></div>
 <div class="row" style="margin-top:12px"><select id="year" aria-label="Rok"></select><select id="month" aria-label="Miesiąc"></select></div>
 <div id="count" class="mut"></div>
 <div id="grid"></div>
 <div class="row" style="margin-top:24px"><button id="exp">Zapisz kopię</button><button id="csv">Eksport CSV</button></div>
 <div class="row"><button id="imp">Wczytaj kopię lub CSV</button><button id="clear">Wyczyść archiwum</button></div>
+<div id="nav"><button id="up" aria-label="Przewiń na górę" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="down" aria-label="Przewiń na dół" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
 <input type="file" id="impf" accept=".json,.csv,application/json,text/csv" hidden>
 
 <dialog id="dlg">
@@ -53,6 +68,7 @@ button.x{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:600}
 <label for="a">Autor</label><input id="a">
 <label for="d">Data przeczytania</label><input id="d" type="date">
 <label for="r">Ocena</label><select id="r"><option value="">brak</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+<label for="pg">Liczba stron</label><input id="pg" type="number" inputmode="numeric" min="1" max="99999" step="1" placeholder="nieznana">
 <label for="n">Notatka</label><textarea id="n" rows="3"></textarea>
 <label for="photo">Własne zdjęcie okładki</label><input type="file" id="photo" accept="image/*">
 <div class="row" style="margin-top:14px"><button id="del">Usuń</button><button id="cancel">Anuluj</button><button class="p" id="save">Zapisz</button></div>
@@ -95,7 +111,39 @@ function cover(el,b){
   i.src=b.cover;el.append(i);
 }
 
+// Liczba stron: 0 oznacza, że jej nie znamy.
+const pagesOf=v=>{const n=parseInt(String(v??'').replace(/\s/g,''),10);return n>0&&n<1e5?n:0};
+const plural=(n,one,few,many)=>n===1?one:n%10>1&&n%10<5&&(n%100<12||n%100>14)?few:many;
+// Statystyki bieżącego roku; day to dzisiejsza data RRRR-MM-DD.
+function yearStats(list,day){
+  const y=day.slice(0,4),read=list.filter(b=>b.date.startsWith(y)&&b.date<=day);
+  const days=Math.round((Date.parse(day)-Date.parse(y+'-01-01'))/864e5)+1;
+  const pages=read.reduce((a,b)=>a+pagesOf(b.pages),0);
+  return {count:read.length,pages,days,missing:read.filter(b=>!pagesOf(b.pages)).length,avg:pages/days};
+}
+function avgText(a){
+  if(a<.1)return ['mniej niż 0,1','strony'];
+  const n=a<10?Math.round(a*10)/10:Math.round(a);
+  return [n.toLocaleString('pl-PL'),n%1?'strony':plural(n,'stronę','strony','stron')];
+}
+let statsDay='';
+function stats(){
+  const el=$('stats'),s=yearStats(books,statsDay=today()),B=t=>{const e=document.createElement('b');e.textContent=t;return e};
+  if(!s.count){el.textContent='W tym roku nie masz tu jeszcze żadnej przeczytanej książki.';return}
+  el.replaceChildren('W tym roku przeczytałeś już ',B(s.count),' '+plural(s.count,'książkę','książki','książek'));
+  if(s.pages){
+    const [n,w]=avgText(s.avg);
+    el.append(', ',B(s.pages.toLocaleString('pl-PL')),' '+plural(s.pages,'stronę','strony','stron')+', co daje średnio ',B(n),' '+w+' dziennie');
+  }
+  el.append('.');
+  if(s.missing){
+    const m=document.createElement('small');
+    m.textContent=s.pages?'Bez liczby stron: '+s.missing+' z '+s.count+', więc suma i średnia są zaniżone.':'Uzupełnij w książkach liczbę stron, a policzę też strony i średnią dzienną.';
+    el.append(m);
+  }
+}
 function render(){
+  stats();
   const y=$('year').value,m=$('month').value;
   const years=[...new Set(books.map(b=>b.date.slice(0,4)).filter(Boolean))].sort().reverse();
   $('year').replaceChildren(new Option('Wszystkie lata',''),...years.map(v=>new Option(v,v)));
@@ -108,20 +156,20 @@ function render(){
     const d=document.createElement('div');d.className='book';
     const c=document.createElement('div');c.className='cov';cover(c,b);
     const t=document.createElement('div');t.className='ttl';t.title=t.textContent=b.title;
-    const s=document.createElement('div');s.className='mut';s.textContent=b.rating?'★ '+b.rating+'/10':'';
+    const s=document.createElement('div');s.className='star';s.textContent=b.rating?'★ '+b.rating+'/10':'';
     d.append(c,t,s);d.onclick=()=>open_(b);return d;
   }));
 }
 
 function open_(b){
   cur={...b};
-  $('t').value=cur.title;$('a').value=cur.author;$('d').value=cur.date;$('r').value=cur.rating||'';$('n').value=cur.note;$('photo').value='';
+  $('t').value=cur.title;$('a').value=cur.author;$('d').value=cur.date;$('r').value=cur.rating||'';$('n').value=cur.note;$('pg').value=pagesOf(cur.pages)||'';$('photo').value='';
   $('del').hidden=!books.some(x=>x.id===cur.id);
   cover($('prev'),cur);$('dlg').showModal();
 }
 
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const blank=isbn=>({id:Date.now()+'-'+Math.random().toString(36).slice(2),isbn,title:'',author:'',cover:'',date:today(),rating:0,note:''});
+const blank=isbn=>({id:Date.now()+'-'+Math.random().toString(36).slice(2),isbn,title:'',author:'',cover:'',date:today(),rating:0,pages:0,note:''});
 
 function valid(s){
   if(/^97[89]\d{10}$/.test(s))return [...s].reduce((a,c,i)=>a+c*(i%2?3:1),0)%10===0;
@@ -158,6 +206,8 @@ async function lookup(isbn){
   const gv=g?.feed?.entry?.find(e=>txt(e.dc$identifier).includes('ISBN:'+isbn)), ov=o?.['ISBN:'+isbn];
   b.title=txt(gv?.dc$title).map(x=>x[0].toUpperCase()+x.slice(1)).join('. ')||ov?.title||'';
   b.author=txt(gv?.dc$creator).filter(x=>!/wydawnictwo/i.test(x)).map(x=>x.replace(/ \([^)]*\)$/,'')).join(', ')||ov?.authors?.map(x=>x.name).join(', ')||'';
+  // Google podaje objętość tekstem, np. „368 pages”.
+  b.pages=pagesOf(txt(gv?.dc$format).map(x=>x.match(/^(\d+)\s*(?:pages?|str)/i)?.[1]).find(Boolean))||pagesOf(ov?.number_of_pages);
   const ol='https://covers.openlibrary.org/b/isbn/'+isbn+'-L.jpg?default=false';
   const gc=v?.['ISBN:'+isbn]?.thumbnail_url?.replace('http:','https:').replace('&edge=curl','').replace('zoom=5','zoom=1');
   for(const u of [ov?.cover?.large,ol,gc]) if(u&&await loads(u)){b.cover=u;break}
@@ -173,7 +223,7 @@ async function search(raw){
   const dup=books.find(b=>b.isbn===isbn);
   const {b,failed}=await lookup(isbn);
   busy=false;
-  say(dup?'Uwaga: ta książka jest już w archiwum ('+dup.date+').':!b.title?(failed.length?'Brak odpowiedzi z: '+failed.join(', ')+'. Sprawdź internet i spróbuj ponownie albo uzupełnij ręcznie.':'Tego ISBN nie ma w Google Books ani Open Library. Uzupełnij ręcznie.'):!b.cover?'Brak okładki. Możesz dodać zdjęcie.':'');
+  say(dup?'Uwaga: ta książka jest już w archiwum ('+dup.date+').':!b.title?(failed.length?'Brak odpowiedzi z: '+failed.join(', ')+'. Sprawdź internet i spróbuj ponownie albo uzupełnij ręcznie.':'Tego ISBN nie ma w Google Books ani Open Library. Uzupełnij ręcznie.'):[!b.cover&&'Brak okładki. Możesz dodać zdjęcie.',!b.pages&&'Brak liczby stron. Możesz ją wpisać.'].filter(Boolean).join(' '));
   open_(b);
 }
 
@@ -181,16 +231,16 @@ async function stop(){
   if(!scanner)return;
   const s=scanner;scanner=null;
   try{await s.stop();s.clear()}catch(e){}
-  $('scan').textContent='Skanuj ISBN';
+  $('scant').textContent='Skanuj ISBN';
 }
 $('scan').onclick=async()=>{
   if(scanner){await stop();say('');return}
   const s=new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13],verbose:false});
-  scanner=s;$('scan').textContent='Zatrzymaj skaner';say('Nakieruj aparat na kod kreskowy.');
+  scanner=s;$('scant').textContent='Zatrzymaj skaner';say('Nakieruj aparat na kod kreskowy.');
   try{
     await s.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h*.5,160))})},
       async code=>{if(scanner!==s||!/^97[89]/.test(code))return;await stop();search(code)});
-  }catch(e){scanner=null;$('scan').textContent='Skanuj ISBN';say('Nie udało się włączyć aparatu. Sprawdź zgodę w Safari i adres https.')}
+  }catch(e){scanner=null;$('scant').textContent='Skanuj ISBN';say('Nie udało się włączyć aparatu. Sprawdź zgodę w Safari i adres https.')}
 };
 $('find').onclick=()=>search($('isbn').value);
 $('isbn').onkeydown=e=>{if(e.key==='Enter')search($('isbn').value)};
@@ -206,7 +256,7 @@ $('photo').onchange=()=>{
 };
 
 $('save').onclick=async()=>{
-  Object.assign(cur,{title:$('t').value.trim(),author:$('a').value.trim(),date:$('d').value||today(),rating:+$('r').value,note:$('n').value});
+  Object.assign(cur,{title:$('t').value.trim(),author:$('a').value.trim(),date:$('d').value||today(),rating:+$('r').value,pages:pagesOf($('pg').value),note:$('n').value});
   if(!cur.title){alert('Podaj tytuł.');return}
   try{const s=store('readwrite'),p=done(s);s.put(cur);await p}catch(e){alert('Nie udało się zapisać.');return}
   books=books.filter(x=>x.id!==cur.id).concat(cur);
@@ -218,9 +268,9 @@ $('del').onclick=async()=>{
   books=books.filter(x=>x.id!==cur.id);$('dlg').close();render();
 };
 
-const COLS=['id','isbn','data_przeczytania','tytul','autor','ocena_1_10','notatka','okladka'];
+const COLS=['id','isbn','data_przeczytania','tytul','autor','ocena_1_10','notatka','okladka','liczba_stron'];
 const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-const toCSV=list=>'\ufeff'+[COLS.join(';'),...list.map(b=>[b.id,b.isbn,b.date,b.title,b.author,b.rating||'',b.note,/^https:/.test(b.cover)?b.cover:''].map(cell).join(';'))].join('\r\n');
+const toCSV=list=>'\ufeff'+[COLS.join(';'),...list.map(b=>[b.id,b.isbn,b.date,b.title,b.author,b.rating||'',b.note,/^https:/.test(b.cover)?b.cover:'',pagesOf(b.pages)||''].map(cell).join(';'))].join('\r\n');
 
 function parseCSV(t){
   t=t.replace(/^\ufeff/,'');
@@ -253,7 +303,7 @@ function fromCSV(text){
     const b={title:r.tytul,author:r.autor||'',date:isoDate(r.data_przeczytania)};
     const old=books.find(x=>x.id===r.id)||seen.get(key(b));
     return {id:r.id||old?.id||blank('').id,isbn:r.isbn||old?.isbn||'',...b,
-      rating:r.ocena_1_10,note:r.notatka||old?.note||'',cover:r.okladka||old?.cover||''};
+      rating:r.ocena_1_10,note:r.notatka||old?.note||'',cover:r.okladka||old?.cover||'',pages:pagesOf(r.liczba_stron)||old?.pages};
   });
 }
 
@@ -274,7 +324,9 @@ $('impf').onchange=async()=>{
     const clean=data.filter(b=>b&&typeof b.id==='string'&&typeof b.title==='string').map(b=>({
       id:b.id,isbn:String(b.isbn||''),title:b.title,author:String(b.author||''),
       cover:/^(https:|data:image\/)/.test(b.cover)?b.cover:'',date:/^\d{4}-\d\d-\d\d$/.test(b.date)?b.date:'',
-      rating:Math.min(10,Math.max(0,parseInt(b.rating)||0)),note:String(b.note||'')}));
+      rating:Math.min(10,Math.max(0,parseInt(b.rating)||0)),note:String(b.note||''),
+      // Starsze kopie nie mają liczby stron: wtedy zostaje ta, która już jest na liście.
+      pages:pagesOf(b.pages??books.find(x=>x.id===b.id)?.pages)}));
     const s=store('readwrite'),p=done(s);clean.forEach(b=>s.put(b));await p;
     books=await req(store('readonly').getAll());render();say('Wczytano: '+clean.length);
   }catch(e){say('Nieprawidłowy plik.')}
@@ -291,6 +343,18 @@ $('clryes').onclick=async()=>{
   try{const s=store('readwrite'),p=done(s);s.clear();await p}catch(e){alert('Nie udało się wyczyścić archiwum.');return}
   books=[];$('year').value='';$('month').value='';render();say('Archiwum wyczyszczone.');
 };
+const behavior=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function nav(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('up').hidden=max<200||scrollY<120;$('down').hidden=max<200||scrollY>max-120;
+}
+$('up').onclick=()=>scrollTo({top:0,behavior:behavior()});
+$('down').onclick=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:behavior()});
+addEventListener('scroll',nav,{passive:true});addEventListener('resize',nav);
+new ResizeObserver(nav).observe(document.body);
+// Aplikacja bywa otwarta przez wiele dni: po powrocie i po północy przelicz dzień i rok.
+const newDay=()=>{if(statsDay&&statsDay!==today())stats()};
+document.addEventListener('visibilitychange',newDay);setInterval(newDay,60000);
 init();
 </script>
 </body>
