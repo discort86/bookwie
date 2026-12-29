@@ -1,6 +1,6 @@
 # BookWie
 
-Aplikacja webowa na telefon i komputer do prowadzenia listy przeczytanych książek.
+Aplikacja webowa na telefon i komputer do prowadzenia listy książek przeczytanych i do przeczytania.
 
 Adres: https://discort86.github.io/bookwie/
 
@@ -9,7 +9,9 @@ Adres: https://discort86.github.io/bookwie/
 - dodawanie książek przez skanowanie kodu ISBN, wpisanie numeru albo ręcznie,
 - data przeczytania, ocena 1–10, liczba stron, notatka i okładka (także własne zdjęcie),
 - statystyki bieżącego roku: książki, strony i średnia dzienna,
-- filtrowanie po roku i miesiącu,
+- dwie sekcje: „Przeczytane” i „Do przeczytania”; po lekturze książkę przenosi się przyciskiem „Przeczytałem”,
+- wyszukiwanie po tytule lub autorze,
+- filtrowanie przeczytanych po roku i miesiącu, a książek do przeczytania po priorytecie,
 - kopia zapasowa (JSON) oraz eksport i import CSV.
 
 ## Gdzie są dane
