@@ -7,7 +7,8 @@ Adres: https://discort86.github.io/bookwie/
 ## Co potrafi
 
 - dodawanie książek przez skanowanie kodu ISBN, wpisanie numeru albo ręcznie,
-- data przeczytania, ocena 1–10, notatka i okładka (także własne zdjęcie),
+- data przeczytania, ocena 1–10, liczba stron, notatka i okładka (także własne zdjęcie),
+- statystyki bieżącego roku: książki, strony i średnia dzienna,
 - filtrowanie po roku i miesiącu,
 - kopia zapasowa (JSON) oraz eksport i import CSV.
 
@@ -20,3 +21,5 @@ Przy wyszukiwaniu numer ISBN jest wysyłany do Google Books i Open Library.
 ## Biblioteki
 
 Skaner korzysta z [html5-qrcode](https://github.com/mebjas/html5-qrcode) (licencja Apache 2.0), wbudowanego w `index.html`.
+
+Litery w nagłówku pochodzą z kroju [Alfa Slab One](https://fonts.google.com/specimen/Alfa+Slab+One) (licencja SIL OFL 1.1), zapisane jako krzywe.
