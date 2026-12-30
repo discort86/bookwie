@@ -10,6 +10,7 @@ Adres: https://discort86.github.io/bookwie/
 - data przeczytania, ocena 1–10, liczba stron, notatka i okładka (także własne zdjęcie),
 - statystyki bieżącego roku: książki, strony i średnia dzienna,
 - dwie sekcje: „Przeczytane” i „Do przeczytania”; po lekturze książkę przenosi się przyciskiem „Przeczytałem”,
+- cele czytelnicze (liczba książek w wybranym terminie) z postępem w procentach,
 - wyszukiwanie po tytule lub autorze,
 - filtrowanie przeczytanych po roku i miesiącu, a książek do przeczytania po priorytecie,
 - kopia zapasowa (JSON) oraz eksport i import CSV.
