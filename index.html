@@ -17,7 +17,7 @@ h1{margin:0 0 12px}h1 svg{display:block;width:100%;max-width:440px}.sh{fill:var(
 #stats{margin:0 0 14px;font-size:15px;line-height:1.4}#stats b{color:var(--star)}#stats small{display:block;margin-top:3px;font-size:13px;color:var(--mut)}
 button,input,select,textarea{font:inherit;font-size:16px;border-radius:22px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--ink);max-width:100%}
 button.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
-#scan{display:flex;align-items:center;justify-content:center;gap:8px;flex:1.25;padding:10px 8px}#scan svg{width:20px;flex:none;color:var(--ico)}#manual{padding:10px 6px}
+#scan{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px}#scan svg{width:20px;flex:none;color:var(--ico)}#manual{display:flex;width:100%;align-items:center;justify-content:center;gap:8px}#manual svg{width:20px;flex:none}
 #year,#month,#prio{-webkit-appearance:none;appearance:none;padding-right:24px;text-overflow:ellipsis;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23878190' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 5 4.5 1.6 7.8 5M1.2 9l3.3 3.4L7.8 9'/%3E%3C/svg%3E") no-repeat right 12px center}#month{flex:1.4;padding-left:12px}
 dialog input,dialog select,dialog textarea{border-radius:12px}
 #nav{position:fixed;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;gap:10px;z-index:5}
@@ -26,7 +26,7 @@ dialog input,dialog select,dialog textarea{border-radius:12px}
 #tabs button{flex:1 1 auto;border:0;background:none;padding:10px 4px;font-size:15px;font-weight:500;color:var(--tabm);white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px}
 #tabs button[aria-pressed=true]{background:var(--go);color:#fff;font-weight:600;box-shadow:0 1px 4px #0003}
 #tabs span{font-size:12px;font-weight:600;padding:2px 7px;border-radius:10px;background:#8883}#tabs [aria-pressed=true] span{background:#ffffff2e}
-#find2{position:relative;margin:12px 0 8px}#find2 input{width:100%;padding-left:40px;padding-right:44px;text-overflow:ellipsis}#find2>svg{position:absolute;left:14px;top:50%;width:18px;margin-top:-9px;color:var(--mut);pointer-events:none}
+#find2{position:relative;margin:0 0 8px}#find2 input{width:100%;padding-left:40px;padding-right:44px;text-overflow:ellipsis}#find2>svg{position:absolute;left:14px;top:50%;width:18px;margin-top:-9px;color:var(--mut);pointer-events:none}
 .xb{position:absolute;right:0;top:0;bottom:0;width:44px;padding:0;border:0;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center}.xb svg{width:18px}
 #isbnw{position:relative}#isbnw input{width:100%;padding-right:44px}.sel{position:relative}.sel select{width:100%}.sel.on select:is(#year,#month,#prio){padding-right:40px;background-image:none}.sel .xb{width:40px}
 button.go{width:100%;background:var(--go);border-color:var(--go);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}.go svg{width:20px;flex:none}
@@ -45,8 +45,16 @@ label{display:block;margin:8px 0 3px;font-size:13px;color:var(--mut)}
 dialog input:not([type=file]),dialog textarea,dialog select{width:100%}
 button.x{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:600}
 .mut.ttl{margin-top:1px}#prev{width:120px;margin:auto;flex:none}#hdt:not([hidden]){flex:1;min-width:0}.hd:has(#hdt:not([hidden])) #prev{width:84px;margin:0}
-#goals{margin:0 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}#gbody{grid-column:1/-1}
-#sumb{width:48px;padding:0;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}#sumb svg{width:22px;flex:none}
+#goals{margin:0 0 14px}
+#top{display:flex;gap:8px;margin:0 0 10px}#top button{width:44px;height:44px;flex:none;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center}#top svg{width:22px;flex:none}#sumb{margin-right:auto}
+.acc{display:flex;width:100%;align-items:center;gap:10px;margin:0 0 8px;padding:11px 16px;text-align:left;font-weight:600}.acc>svg{width:20px;flex:none}.acc>span{white-space:nowrap}.acc>.chev{width:16px;margin-left:auto}.acc[aria-expanded=true]>.chev{transform:rotate(180deg)}
+.acc[aria-expanded=true]>#fsum{display:none}
+#fsum{font-style:normal;font-weight:500;font-size:13px;color:var(--star);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel{border:1px solid var(--line);border-radius:18px;padding:8px 8px 0;margin:0 0 8px}.panel>:last-child{margin-bottom:8px}
+#more{margin:auto auto 0;width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.it{display:flex;width:100%;align-items:center;gap:14px;text-align:left;border-radius:18px;margin:0 0 8px}.it svg{width:22px;flex:none}.it b{display:block;font-weight:500}.it small{display:block;font-size:13px;color:var(--mut)}
+.it.danger{margin-top:20px;color:#b3261e}@media(prefers-color-scheme:dark){.it.danger{color:#ff8a80}}
+#moreno{width:100%;margin-top:4px}
 #swarn{margin:0 0 6px;background:var(--tab);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45}#simg{display:block;max-width:100%;max-height:62vh;margin:0 auto;border-radius:14px}button:disabled{opacity:.45}
 #gt{display:flex;width:100%;align-items:center;gap:8px;text-align:left;font-weight:600;padding:11px 16px}#gt em{font-style:normal;font-weight:500;font-size:13px;color:var(--mut)}#gt svg{width:16px;flex:none;margin-left:auto}#gt[aria-expanded=true] svg{transform:rotate(180deg)}
 .g{display:block;width:100%;text-align:left;border-radius:16px;padding:12px 14px;margin-top:8px}
@@ -61,6 +69,7 @@ dialog h2{font-size:19px;margin:0 0 12px}dialog h3{font-size:13px;color:var(--mu
 </style>
 </head>
 <body>
+<div id="top"><button id="sumb" aria-label="Podsumowanie jako obrazek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></button><button id="exp" aria-label="Zapisz kopię"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></button><button id="morb" aria-label="Więcej"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
 <h1><svg viewBox="0 5 361 144" role="img" aria-label="BookWie">
 <g><rect x="0.5" y="12.5" width="55" height="121" rx="4" fill="#e8604c"/><path fill="#fbd9cf" d="M0 23h56v4h-56zM0 30h56v1.6h-56zM0 122h56v4h-56z"/><path fill="#fff6ea" d="M11.1 100.5H13.4V79.8H11.1V72.2H32.2Q38 72.2 41.2 74.6Q44.4 76.9 44.4 81.3Q44.4 84 43.1 85.9Q41.8 87.7 40.1 88.7Q38.4 89.6 36.8 89.9V90.4Q40 90.7 42.7 92.5Q45.3 94.2 45.3 98.7Q45.3 103.5 41.6 105.8Q38 108 32.2 108H11.1ZM28.8 87.3Q30.1 87.3 30.8 86.6Q31.4 85.9 31.4 84.4V82.7Q31.4 81.2 30.8 80.5Q30.1 79.8 28.8 79.8H26.3V87.3ZM29.1 100.5Q30.4 100.5 31.1 99.7Q31.7 99 31.7 97.5V95.5Q31.7 94 31.1 93.3Q30.4 92.5 29.1 92.5H26.3V100.5Z"/></g>
 <g><rect x="57.5" y="38.5" width="45" height="95" rx="4" fill="#2c2a33" class="dk"/><path fill="#8d8798" d="M57 49h46v4h-46zM57 56h46v1.6h-46zM57 122h46v4h-46z"/><path fill="#f3ead7" d="M66.1 95.2Q66.1 88.6 69.8 85.2Q73.5 81.8 80 81.8Q86.6 81.8 90.3 85.3Q93.9 88.7 93.9 95.2Q93.9 101.8 90.2 105.2Q86.5 108.6 80 108.6Q73.5 108.6 69.8 105.2Q66.1 101.8 66.1 95.2ZM82.7 97.5V92.9Q82.7 91.4 82 90.7Q81.3 90 80 90Q78.7 90 78 90.7Q77.3 91.4 77.3 92.9V97.5Q77.3 99 78 99.7Q78.7 100.5 80 100.5Q81.3 100.5 82 99.7Q82.7 99 82.7 97.5Z"/></g>
@@ -69,25 +78,36 @@ dialog h2{font-size:19px;margin:0 0 12px}dialog h3{font-size:13px;color:var(--mu
 <g><rect x="202.5" y="32.5" width="60" height="101" rx="4" fill="#2f5d50"/><path fill="#4fa58d" d="M202 43h61v4h-61zM202 50h61v1.6h-61zM202 122h61v4h-61z"/><path fill="#f3ead7" d="M243.9 75.3H257.3V82.2H255.7L249.4 108H236.8L233 89.9H232.6L228.6 108H216L209.3 82.2H207.7V75.3H223.2V82.2H221.6L223.2 92.9H223.7L227.6 75.3H239.7L243.4 92.9H243.9L245.5 82.2H243.9Z"/></g>
 <g><rect x="264.5" y="16.5" width="33" height="117" rx="4" fill="#f3ead7" stroke="#cbbd9f"/><path fill="#2f5d50" d="M264 27h34v4h-34zM264 34h34v1.6h-34zM264 122h34v4h-34z"/><path fill="#2f5d50" d="M276.1 79.9V72.2H285.5V79.9ZM273.9 108V100.5H275.9V90H273.9V82.4H286.5V100.5H288.5V108Z"/></g>
 <g transform="rotate(-9 315 134)"><rect x="315.5" y="36.5" width="45" height="97" rx="4" fill="#e8604c"/><path fill="#fbd9cf" d="M315 47h46v4h-46zM315 54h46v1.6h-46zM315 122h46v4h-46z"/><path fill="#fff6ea" d="M325 95.2Q325 88.6 328.7 85.2Q332.3 81.8 338.9 81.8Q345.4 81.8 348.2 85.2Q351.1 88.5 351.1 93.6V96.9H336.2V97.1Q336.2 98.8 337.2 99.7Q338.2 100.5 340.6 100.5Q343.4 100.5 345.9 100Q348.4 99.6 350.3 99V106.3Q348.7 107.2 345.6 107.9Q342.5 108.6 338.9 108.6Q332.3 108.6 328.7 105.2Q325 101.8 325 95.2ZM341.5 91.8V91.3Q341.5 89.7 340.9 89Q340.2 88.3 338.9 88.3Q337.5 88.3 336.9 89Q336.2 89.7 336.2 91.3V91.8Z"/></g>
-<rect class="sh" y="134" width="361" height="15" rx="4"/><text class="ver" x="354" y="145">ver. 2.3.1</text></svg></h1>
+<rect class="sh" y="134" width="361" height="15" rx="4"/><text class="ver" x="354" y="145">ver. 2.4</text></svg></h1>
 <p id="stats"></p>
 <div id="goals"><button id="gt" aria-expanded="false" aria-controls="gbody"><span>Cele</span><em id="gsum"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<button id="sumb" aria-label="Podsumowanie jako obrazek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></button>
 <div id="gbody" hidden><div id="glist"></div><button id="gall"></button></div></div>
 <div id="tabs" role="group" aria-label="Sekcja"><button id="tabR" aria-pressed="true">Przeczytane <span id="nR">0</span></button><button id="tabT" aria-pressed="false">Do przeczytania <span id="nT">0</span></button></div>
-<div class="row"><button class="p" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v3M21 16v3a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8"/></svg><span id="scant">Skanuj ISBN</span></button><button id="manual">Dodaj książkę</button></div>
+<button class="acc" id="addt" aria-expanded="false" aria-controls="addb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Dodaj książkę</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="panel" id="addb" hidden>
+<div class="row"><button class="p" id="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a1 1 0 0 1 1-1h3M17 4h3a1 1 0 0 1 1 1v3M21 16v3a1 1 0 0 1-1 1h-3M7 20H4a1 1 0 0 1-1-1v-3M8 8v8M12 8v8M16 8v8"/></svg><span id="scant">Skanuj ISBN</span></button></div>
 <div id="reader"></div>
 <div class="row"><div id="isbnw"><input id="isbn" inputmode="numeric" placeholder="lub wpisz ISBN"><button type="button" class="xb" id="isbnx" aria-label="Wyczyść ISBN" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button id="find" style="flex:0 0 auto">Szukaj</button></div>
+<button id="manual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Dodaj ręcznie</button>
+</div>
 <div id="msg" class="mut" role="status"></div>
-<div id="find2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" placeholder="Szukaj na liście: tytuł, autor" aria-label="Szukaj na liście po tytule lub autorze" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="xb" id="qx" aria-label="Wyczyść wyszukiwanie" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<button class="acc" id="findt" aria-expanded="false" aria-controls="findb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Szukaj i filtruj</span><em id="fsum"></em><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="panel" id="findb" hidden>
+<div id="find2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" placeholder="Szukaj: tytuł, autor" aria-label="Szukaj na liście po tytule lub autorze" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="xb" id="qx" aria-label="Wyczyść wyszukiwanie" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="row" id="fR"><div class="sel"><select id="year" aria-label="Rok"></select><button type="button" class="xb" id="yearx" aria-label="Wyczyść rok" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sel"><select id="month" aria-label="Miesiąc"></select><button type="button" class="xb" id="monthx" aria-label="Wyczyść miesiąc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
 <div class="row" id="fT" hidden><div class="sel"><select id="prio" aria-label="Priorytet"></select><button type="button" class="xb" id="priox" aria-label="Wyczyść priorytet" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+</div>
 <div id="count" class="mut"></div>
 <div id="grid"></div>
-<div class="row" style="margin-top:24px"><button id="exp">Zapisz kopię</button><button id="csv">Eksport CSV</button></div>
-<div class="row"><button id="imp">Wczytaj kopię lub CSV</button><button id="clear">Wyczyść archiwum</button></div>
 <div id="nav"><button id="up" aria-label="Przewiń na górę" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="down" aria-label="Przewiń na dół" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
 <input type="file" id="impf" accept=".json,.csv,application/json,text/csv" hidden>
+
+<dialog id="more" aria-labelledby="moreh"><h2 id="moreh">Więcej</h2>
+<button class="it" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg><span><b id="csvt">Eksport CSV</b><small>Tabela do Excela</small></span></button>
+<button class="it" id="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><b id="impt">Wczytaj kopię lub CSV</b><small>Dodaje książki z pliku</small></span></button>
+<button class="it danger" id="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg><span><b id="cleart">Wyczyść archiwum</b><small>Najpierw poprosi o potwierdzenie</small></span></button>
+<button id="moreno">Zamknij</button>
+</dialog>
 
 <dialog id="dlg">
 <h2 id="mvh">Przenieś do „Przeczytane”</h2>
@@ -326,7 +346,7 @@ function render(){
   const mine=books.filter(b=>!!b.todo===todo);
   $('nT').textContent=books.filter(b=>b.todo).length;$('nR').textContent=books.filter(b=>!b.todo).length;
   $('tabR').setAttribute('aria-pressed',!todo);$('tabT').setAttribute('aria-pressed',todo);
-  $('fR').hidden=todo;$('fT').hidden=!todo||!mine.length;$('clear').textContent=todo?'Wyczyść tę listę':'Wyczyść archiwum';
+  $('fR').hidden=todo;$('fT').hidden=!todo||!mine.length;$('cleart').textContent=todo?'Wyczyść tę listę':'Wyczyść archiwum';
   const y=$('year').value,m=$('month').value,p=$('prio').value;
   const years=[...new Set(books.filter(b=>!b.todo).map(b=>b.date.slice(0,4)).filter(Boolean))].sort().reverse();
   $('year').replaceChildren(new Option('Wszystkie lata',''),...years.map(v=>new Option(v,v)));
@@ -343,7 +363,14 @@ function render(){
     :(!$('year').value||b.date.startsWith($('year').value))&&(!m||b.date.slice(5,7)===m)));
   if(todo)list.sort((a,b)=>(prioOf(a.prio)||1e3)-(prioOf(b.prio)||1e3)||a.title.localeCompare(b.title,'pl'));
   else list.sort((a,b)=>b.date.localeCompare(a.date));
-  $('count').textContent=todo&&!mine.length?'Dodaj tu książki, które chcesz przeczytać.':'Liczba książek: '+list.length;
+  // Nazwy włączonych filtrów widać na pasku „Szukaj i filtruj”, także po zwinięciu.
+  const active=[q&&'„'+$('q').value.trim()+'”',...(todo
+    ?[$('prio').value&&$('prio').selectedOptions[0].text.toLowerCase()]
+    :[$('year').value&&'rok '+$('year').value,m&&MONTHS[m-1]])].filter(Boolean);
+  $('fsum').textContent=active.join(', ');
+  const empty=todo&&!mine.length;
+  $('count').textContent=empty?'Dodaj tu książki, które chcesz przeczytać.':'Liczba książek: '+list.length;
+  $('count').hidden=!empty&&!active.length;
   $('grid').replaceChildren(...list.map(tile));
 }
 async function section(t){
@@ -457,6 +484,7 @@ $('scan').onclick=async()=>{
   try{
     await s.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h*.5,160))}),videoConstraints:{facingMode:'environment',width:{ideal:1920},height:{ideal:1440}}},
       async code=>{if(scanner!==s||!/^97[89]/.test(code))return;await stop();search(code)},()=>fullRes(s));
+    if(scanner!==s){try{await s.stop();s.clear()}catch(e){}} // skaner zamknięty, zanim aparat się włączył
   }catch(e){scanner=null;$('scant').textContent='Skanuj ISBN';say('Nie udało się włączyć aparatu. Sprawdź zgodę w Safari i adres https.')}
 };
 $('find').onclick=()=>search($('isbn').value);
@@ -670,6 +698,12 @@ async function drawSummary(p){
 const MONTHS_SHORT=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 
 $('sumb').onclick=openSum;
+function fold(id,open){$(id+'b').hidden=!open;$(id+'t').setAttribute('aria-expanded',open)}
+$('addt').onclick=async()=>{const open=$('addb').hidden;fold('add',open);if(!open&&scanner){await stop();say('')}};
+$('findt').onclick=()=>fold('find',$('findb').hidden);
+$('morb').onclick=()=>$('more').showModal();
+$('moreno').onclick=()=>$('more').close();
+$('more').onclick=e=>{if(e.target===$('more'))$('more').close()};
 document.querySelectorAll('#sum .chips button').forEach(b=>b.onclick=()=>{sumMode=b.dataset.m;sumForm()});
 $('sy').onchange=$('sm').onchange=$('sf').onchange=$('st').onchange=sumForm;
 $('sno').onclick=$('sclose').onclick=()=>$('sum').close();
@@ -686,8 +720,8 @@ $('smake').onclick=async()=>{
 $('sshare').onclick=()=>share(sumFile.name,sumFile.blob,'image/png');
 
 $('exp').onclick=()=>share('przeczytane-'+today()+'.json',JSON.stringify([...books,...goals]),'application/json');
-$('csv').onclick=()=>share('przeczytane-'+today()+'.csv',toCSV(books),'text/csv');
-$('imp').onclick=()=>$('impf').click();
+$('csv').onclick=()=>{$('more').close();share('przeczytane-'+today()+'.csv',toCSV(books),'text/csv')};
+$('imp').onclick=()=>{$('impf').click();$('more').close()};
 $('impf').onchange=async()=>{
   try{
     const file=$('impf').files[0],buf=await file.arrayBuffer();
@@ -710,6 +744,7 @@ $('impf').onchange=async()=>{
   $('impf').value='';
 };
 $('clear').onclick=()=>{
+  $('more').close();
   const n=books.filter(b=>!!b.todo===todo).length,rest=books.length-n,name=t=>t?'„Do przeczytania”':'„Przeczytane”';
   if(!n){say(todo?'Ta lista jest już pusta.':'Archiwum jest już puste.');return}
   $('clrq').textContent=todo?'Czy na pewno chcesz usunąć listę „Do przeczytania”?':'Czy na pewno chcesz usunąć archiwum?';
