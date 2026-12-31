@@ -419,13 +419,27 @@ async function stop(){
   try{await s.stop();s.clear()}catch(e){}
   $('scant').textContent='Skanuj ISBN';
 }
+// Biblioteka zmniejsza kadr do rozmiaru podglądu na ekranie. Co drugą klatkę dekodujemy w pełnej
+// rozdzielczości aparatu, pozostałe po staremu (pomniejszenie wygładza szum).
+function fullRes(s){
+  const ctx=s.context;if(!ctx||ctx.full)return;
+  ctx.full=true;
+  const draw=ctx.drawImage.bind(ctx);
+  let full=false;
+  ctx.drawImage=(v,x,y,w,h,dx,dy,dw,dh)=>{
+    full=!full;
+    const c=ctx.canvas,cw=Math.round(full?w:dw),ch=Math.round(full?h:dh);
+    if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+    draw(v,x,y,w,h,0,0,cw,ch);
+  };
+}
 $('scan').onclick=async()=>{
   if(scanner){await stop();say('');return}
   const s=new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13],verbose:false});
   scanner=s;$('scant').textContent='Zatrzymaj skaner';say('Nakieruj aparat na kod kreskowy.');
   try{
-    await s.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h*.5,160))})},
-      async code=>{if(scanner!==s||!/^97[89]/.test(code))return;await stop();search(code)});
+    await s.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h*.5,160))}),videoConstraints:{facingMode:'environment',width:{ideal:1920},height:{ideal:1440}}},
+      async code=>{if(scanner!==s||!/^97[89]/.test(code))return;await stop();search(code)},()=>fullRes(s));
   }catch(e){scanner=null;$('scant').textContent='Skanuj ISBN';say('Nie udało się włączyć aparatu. Sprawdź zgodę w Safari i adres https.')}
 };
 $('find').onclick=()=>search($('isbn').value);
